@@ -17,7 +17,6 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BUILD_DIR="${SCRIPT_DIR}/build"
 
-# 清理旧缓存（编译器变更后必须清理，否则 CMake 会复用错误的缓存）
 if [[ "${CLEAN:-0}" == "1" ]]; then
     echo ">>> 清理构建目录 ${BUILD_DIR}"
     rm -rf "${BUILD_DIR}"
@@ -26,7 +25,6 @@ fi
 mkdir -p "${BUILD_DIR}"
 cd "${BUILD_DIR}"
 
-# 环境变量 CXX 会被 CMake 自动读取，这里显式提示
 if [[ -n "${CXX:-}" ]]; then
     echo ">>> 使用编译器: ${CXX}"
 fi
