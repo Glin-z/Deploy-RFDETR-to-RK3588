@@ -1,4 +1,4 @@
-# RF-DETR C++ 部署工程（RK3588 / Orange Pi 5 Pro）
+# RF-DETR C++ 部署工程（RK3588）
 
 基于 RKNN Runtime 的 RF-DETR Small 检测部署示例，采用 **encoder / decoder 切分** 的混合精度方案：
 
